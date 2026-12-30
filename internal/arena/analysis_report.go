@@ -427,8 +427,8 @@ func (r *traceAnalysisReport) writeWorstCases(w io.Writer) error {
 func worstTraceID(name string) string {
 	s := strings.TrimSuffix(name, ".json")
 	for _, prefix := range []string{"replay-", "trace-"} {
-		if strings.HasPrefix(s, prefix) {
-			return strings.TrimPrefix(s, prefix)
+		if after, ok := strings.CutPrefix(s, prefix); ok {
+			return after
 		}
 	}
 	return s

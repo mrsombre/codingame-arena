@@ -1,5 +1,3 @@
-.idea
-.vscode
 .DS_Store
 
 /bin/
@@ -8,9 +6,5 @@
 /replays/
 /traces/
 
-
-# scratch folder
 /.tmp/
-
-# local issue tracker
 /.scratch/

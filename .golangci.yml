@@ -1,0 +1,32 @@
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - errorlint
+    - gocritic
+    - gosec
+    - modernize
+
+  settings:
+    gosec:
+      excludes:
+        - G115 # seeds are converted between int64 and uint64 on purpose
+        - G301 # traces and replays are ordinary user files
+        - G306
+
+  exclusions:
+    presets:
+      - std-error-handling
+      - common-false-positives
+    rules:
+      # Java ports keep the structure and the arithmetic of the original code
+      - path: ^(games|internal/util)/
+        linters:
+          - gocritic
+          - gosec
+          - modernize
+
+formatters:
+  enable:
+    - goimports

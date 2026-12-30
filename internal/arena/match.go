@@ -479,8 +479,8 @@ func swapMatchSides(r MatchResult) MatchResult {
 		if swapped[i] {
 			continue
 		}
-		if strings.HasSuffix(m.Label, "_blue") {
-			otherSideLabel := strings.TrimSuffix(m.Label, "_blue") + "_red"
+		if before, ok := strings.CutSuffix(m.Label, "_blue"); ok {
+			otherSideLabel := before + "_red"
 			if j, ok := labelIdx[otherSideLabel]; ok {
 				r.Metrics[i].Value, r.Metrics[j].Value = r.Metrics[j].Value, r.Metrics[i].Value
 				swapped[i] = true

@@ -45,7 +45,9 @@ traces/             # Match trace files for analysis (gitignored)
 # Go
 make test                        # Run arena tests (internal/)
 make test-games                  # Run game engine tests (games/)
-make lint                        # Run golangci-lint
+make vet                         # Run go vet
+make lint                        # Run golangci-lint with .golangci.yml; CI runs it too
+make setup-lint                  # Install the golangci-lint version from .golangci-lint-version
 make build                       # Build arena binary to bin/
 bin/arena help                   # Show help for arena binary
 ```

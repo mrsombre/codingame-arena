@@ -138,7 +138,6 @@ func TestTraceMatchBlueSide(t *testing.T) {
 		{name: "blue is right (post-swap)", blue: "bot-cpp", ps: [2]string{"bot-py", "bot-cpp"}, want: 1},
 	}
 	for _, tc := range cases {
-		tc := tc
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			m := TraceMatch{Blue: tc.blue, Players: tc.ps}
