@@ -14,19 +14,17 @@ import (
 
 func TestBuildRunnerOutputAggregatesRunMetadata(t *testing.T) {
 	opts := RunOptions{
-		BatchOptions: arena.BatchOptions{
-			Simulations:   3,
-			Parallel:      2,
-			Seed:          100,
-			SeedIncrement: 7,
-			OutputMatches: true,
-		},
-		BlueBotBin: "./bin/blue",
-		RedBotBin:  "./bin/red",
-		MaxTurns:   123,
-		Trace:      true,
-		TraceDir:   "./tmp/traces",
-		NoSwap:     true,
+		Simulations:   3,
+		Parallel:      2,
+		Seed:          100,
+		SeedIncrement: 7,
+		OutputMatches: true,
+		BlueBotBin:    "./bin/blue",
+		RedBotBin:     "./bin/red",
+		MaxTurns:      123,
+		Trace:         true,
+		TraceDir:      "./tmp/traces",
+		NoSwap:        true,
 	}
 	results := []arena.MatchResult{
 		matchResult(0, 100, false, 30, 20),
@@ -63,10 +61,10 @@ func TestBuildRunnerOutputAggregatesRunMetadata(t *testing.T) {
 
 func TestBuildRunnerOutputOmitsOptionalFieldsWhenDisabled(t *testing.T) {
 	opts := RunOptions{
-		BatchOptions: arena.BatchOptions{Simulations: 1, Parallel: 1, SeedIncrement: 1},
-		BlueBotBin:   "./bin/blue",
-		RedBotBin:    "./bin/red",
-		MaxTurns:     200,
+		Simulations: 1, Parallel: 1, SeedIncrement: 1,
+		BlueBotBin: "./bin/blue",
+		RedBotBin:  "./bin/red",
+		MaxTurns:   200,
 	}
 
 	out := buildRunnerOutput(opts, []arena.MatchResult{matchResult(0, 1, false, 20, 10)})
@@ -79,15 +77,13 @@ func TestBuildRunnerOutputOmitsOptionalFieldsWhenDisabled(t *testing.T) {
 
 func TestWriteRunOutputWritesVerboseJSON(t *testing.T) {
 	opts := RunOptions{
-		BatchOptions: arena.BatchOptions{
-			Simulations:   1,
-			Parallel:      1,
-			SeedIncrement: 1,
-		},
-		BlueBotBin: "./bin/blue",
-		RedBotBin:  "./bin/red",
-		MaxTurns:   200,
-		Verbose:    true,
+		Simulations:   1,
+		Parallel:      1,
+		SeedIncrement: 1,
+		BlueBotBin:    "./bin/blue",
+		RedBotBin:     "./bin/red",
+		MaxTurns:      200,
+		Verbose:       true,
 	}
 	var stdout bytes.Buffer
 
@@ -102,11 +98,11 @@ func TestWriteRunOutputWritesVerboseJSON(t *testing.T) {
 
 func TestWriteRunOutputDebugWritesCapturedTraceJSON(t *testing.T) {
 	opts := RunOptions{
-		BatchOptions: arena.BatchOptions{Simulations: 1, Parallel: 1, SeedIncrement: 1},
-		BlueBotBin:   "./bin/blue",
-		RedBotBin:    "./bin/red",
-		MaxTurns:     200,
-		Debug:        true,
+		Simulations: 1, Parallel: 1, SeedIncrement: 1,
+		BlueBotBin: "./bin/blue",
+		RedBotBin:  "./bin/red",
+		MaxTurns:   200,
+		Debug:      true,
 	}
 	debugSink := &debugTraceCapture{traceID: 42}
 	debugSink.match = arena.TraceMatch{
@@ -179,14 +175,12 @@ func TestDebugTraceCaptureStampsTraceIDAndDefaultsType(t *testing.T) {
 
 func TestWriteRunOutputWritesShortSummaryByDefault(t *testing.T) {
 	opts := RunOptions{
-		BatchOptions: arena.BatchOptions{
-			Simulations:   1,
-			Parallel:      1,
-			SeedIncrement: 1,
-		},
-		BlueBotBin: "./bin/blue",
-		RedBotBin:  "./bin/red",
-		MaxTurns:   200,
+		Simulations:   1,
+		Parallel:      1,
+		SeedIncrement: 1,
+		BlueBotBin:    "./bin/blue",
+		RedBotBin:     "./bin/red",
+		MaxTurns:      200,
 	}
 	var stdout bytes.Buffer
 
