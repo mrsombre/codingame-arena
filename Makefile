@@ -1,6 +1,7 @@
 .DEFAULT_GOAL := build
 
 BIN_DIR := bin
+GOLANGCI_LINT_VERSION := $(shell cat .golangci-lint-version)
 
 # utility
 .PHONY: clean reset
@@ -12,16 +13,24 @@ reset:
 	rm -rf replays/* traces/*
 
 # backend
-.PHONY: test test-games lint build
+.PHONY: vet test test-games lint setup-lint build
+
+vet:
+	go vet ./cmd/... ./games/... ./internal/...
 
 test:
-	go test ./cmd/arena ./internal/...
+	go test ./cmd/... ./internal/...
 
 test-games:
 	go test ./games/...
 
+# Runs golangci-lint with .golangci.yml
 lint:
 	golangci-lint run ./cmd/... ./games/... ./internal/...
+
+# Installs golangci-lint into $(go env GOPATH)/bin, the version that CI runs
+setup-lint:
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION)
 
 build:
 	mkdir -p $(BIN_DIR)
