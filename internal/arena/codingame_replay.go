@@ -170,9 +170,9 @@ func ResolveReplaySeed[F any](replay CodinGameReplay[F]) (int64, bool) {
 
 // ParseReplaySeed extracts the referee seed from the replay's refereeInput.
 func ParseReplaySeed(refereeInput string) (int64, bool) {
-	for _, tok := range strings.Fields(refereeInput) {
-		if strings.HasPrefix(tok, "seed=") {
-			n, err := strconv.ParseInt(strings.TrimPrefix(tok, "seed="), 10, 64)
+	for tok := range strings.FieldsSeq(refereeInput) {
+		if after, ok := strings.CutPrefix(tok, "seed="); ok {
+			n, err := strconv.ParseInt(after, 10, 64)
 			if err == nil {
 				return n, true
 			}
@@ -432,7 +432,7 @@ func ExtractReplayOutcome(replay CodinGameReplay[CodinGameReplayFrame]) (ReplayO
 		return ReplayOutcome{}, false
 	}
 	out := ReplayOutcome{}
-	for i := 0; i < 2; i++ {
+	for i := range 2 {
 		out.Scores[i] = int(replay.GameResult.Scores[i])
 		out.Deactivated[i] = out.Scores[i] == -1
 	}

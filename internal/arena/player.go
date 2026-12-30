@@ -7,7 +7,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
-	"sort"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -154,10 +154,7 @@ func (cp *commandPlayer) Execute() error {
 		}
 	}
 
-	expectedLines := cp.player.GetExpectedOutputLines()
-	if expectedLines < 1 {
-		expectedLines = 1
-	}
+	expectedLines := max(cp.player.GetExpectedOutputLines(), 1)
 
 	turnIdx := cp.turns
 	limit := cp.nextTurnLimit
@@ -169,8 +166,7 @@ func (cp *commandPlayer) Execute() error {
 	outputLines, err := cp.readCommandLines(expectedLines, limit, turnIdx)
 	duration := time.Since(start)
 	if err != nil {
-		var timeout hardTimeoutError
-		if errors.As(err, &timeout) {
+		if _, ok := errors.AsType[hardTimeoutError](err); ok {
 			cp.recordOutputDuration(limit)
 		}
 		return err
@@ -190,7 +186,7 @@ func (cp *commandPlayer) readCommandLines(expectedLines int, limit time.Duration
 	done := make(chan readResult, 1)
 	go func() {
 		outputLines := make([]string, 0, expectedLines)
-		for i := 0; i < expectedLines; i++ {
+		for range expectedLines {
 			line, err := cp.stdout.ReadString('\n')
 			if err != nil {
 				done <- readResult{err: fmt.Errorf("external player read failed (%s): %w", cp.path, err)}
@@ -288,7 +284,7 @@ func medianDuration(durations []time.Duration) time.Duration {
 	}
 	sorted := make([]time.Duration, len(durations))
 	copy(sorted, durations)
-	sort.Slice(sorted, func(i, j int) bool { return sorted[i] < sorted[j] })
+	slices.Sort(sorted)
 	n := len(sorted)
 	if n%2 == 1 {
 		return sorted[n/2]
@@ -320,7 +316,7 @@ func (cp *commandPlayer) Close() error {
 	}
 	err := cp.cmd.Wait()
 	<-cp.stderrDone
-	if exitErr, ok := err.(*exec.ExitError); ok && exitErr.ExitCode() == -1 {
+	if exitErr, ok := errors.AsType[*exec.ExitError](err); ok && exitErr.ExitCode() == -1 {
 		return nil
 	}
 	return err

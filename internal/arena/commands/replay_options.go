@@ -57,7 +57,7 @@ func parseReplayOptions(args []string, fs *pflag.FlagSet) (ReplayOptions, error)
 
 	ids := make([]int64, 0, fs.NArg()-1)
 	for i := 1; i < fs.NArg(); i++ {
-		for _, raw := range strings.Split(fs.Arg(i), ",") {
+		for raw := range strings.SplitSeq(fs.Arg(i), ",") {
 			raw = strings.TrimSpace(raw)
 			if raw == "" {
 				continue

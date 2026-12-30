@@ -7,25 +7,17 @@ import (
 )
 
 func RunMatches(options BatchOptions, runMatch func(simulationID int, seed int64) MatchResult) []MatchResult {
-	workers := options.Parallel
-	if workers > options.Simulations {
-		workers = options.Simulations
-	}
-	if workers < 1 {
-		workers = 1
-	}
+	workers := max(min(options.Parallel, options.Simulations), 1)
 
-	var counter uint64
+	var counter atomic.Uint64
 	results := make(chan MatchResult, options.Simulations)
 
 	var wg sync.WaitGroup
-	var workerPanic interface{}
+	var workerPanic any
 	var panicMu sync.Mutex
 
-	for worker := 0; worker < workers; worker++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+	for range workers {
+		wg.Go(func() {
 			defer func() {
 				if recovered := recover(); recovered != nil {
 					panicMu.Lock()
@@ -34,14 +26,14 @@ func RunMatches(options BatchOptions, runMatch func(simulationID int, seed int64
 				}
 			}()
 			for {
-				id := int(atomic.AddUint64(&counter, 1) - 1)
+				id := int(counter.Add(1) - 1)
 				if id >= options.Simulations {
 					return
 				}
 				seed := deriveSeed(options.Seed, uint64(id), options.SeedIncrement)
 				results <- runMatch(id, seed)
 			}
-		}()
+		})
 	}
 
 	go func() {
