@@ -23,7 +23,7 @@ func AddRunFlags(fs *pflag.FlagSet) {
 	fs.Lookup("parallel").DefValue = "0"
 	fs.StringP("seed", "s", "", "Base RNG seed as int64 (default: current Unix nanoseconds)")
 	fs.Int("seedx", 1, "Per-match seed stride: seed_i = seed + i*seedx (i = 0..simulations-1)")
-	fs.Int("max-turns", 200, "Hard cap on turns per match before the engine ends the game")
+	fs.Int("max-turns", 0, "Hard cap on turns per match before the engine ends the game (0 = the cap of the game)")
 	fs.IntP("league", "l", 0, "League level (0 = game default; game-specific, check the game's docs for valid values)")
 	fs.Bool("no-swap", false, "Disable automatic side swapping (blue is locked to the engine's left slot)")
 	fs.Bool("trace", false, "Write one JSON trace file per match to --trace-dir")
@@ -104,8 +104,8 @@ func validateRunOptions(opts RunOptions) error {
 	if opts.League < 0 {
 		return fmt.Errorf("--league must be >= 0")
 	}
-	if opts.MaxTurns < 1 {
-		return fmt.Errorf("--max-turns must be >= 1")
+	if opts.MaxTurns < 0 {
+		return fmt.Errorf("--max-turns must be >= 0")
 	}
 	if opts.SeedIncrement < 1 {
 		return fmt.Errorf("--seedx must be >= 1")

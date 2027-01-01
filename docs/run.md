@@ -26,7 +26,7 @@ bin/arena run winter2026 \
 | `-p, --parallel`      | `floor((NumCPU-2)/2)` (min 1) | Worker threads — arena keeps 2 cores, each match uses 2 (blue + red bots) |
 | `-s, --seed`          | current time     | Base RNG seed (deterministic when set)                       |
 | `--seedx`             | `1`              | Seed increment per match (`seed_i = seed + i*seedx`)         |
-| `--max-turns`         | `200`            | Maximum turns per match                                      |
+| `--max-turns`         | `0`              | Maximum turns per match (`0` = the cap of the game)          |
 | `-l, --league`        | `0` (game default) | League level                                                 |
 | `--no-swap`           | `false`          | Disable automatic side swapping (see below)                  |
 | `--trace`             | `false`          | Write per-match JSON trace files                             |

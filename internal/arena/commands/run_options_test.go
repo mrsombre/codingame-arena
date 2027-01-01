@@ -60,6 +60,16 @@ func TestParseRunOptionsParsesAllCommonFlags(t *testing.T) {
 	assert.Equal(t, redBot, got.RedBotBin)
 }
 
+func TestParseRunOptionsMaxTurns(t *testing.T) {
+	blueBot, redBot := fakeBots(t)
+	got, err := parseRunOptions([]string{"--blue", blueBot, "--red", redBot}, newTestRunCtx(t))
+	require.NoError(t, err)
+	assert.Equal(t, 0, got.MaxTurns, "0 selects the cap of the game")
+
+	_, err = parseRunOptions([]string{"--blue", blueBot, "--red", redBot, "--max-turns", "-1"}, newTestRunCtx(t))
+	require.EqualError(t, err, "--max-turns must be >= 0")
+}
+
 func TestParseRunOptionsTraceDirDefault(t *testing.T) {
 	blueBot, redBot := fakeBots(t)
 	fs := newTestRunCtx(t)
