@@ -34,6 +34,7 @@ traces/             # Match trace files for analysis (gitignored)
 - NEVER run `go run` directly — use `make build` then run the binary from `bin/`
 - NEVER modify files under `source/` — these are upstream subtree imports
 - NEVER commit `replays/`, `traces/`, or `bin/` directories
+- NEVER submit a bot to CodinGame unless the user asks for it — a submission replaces the ranked bot
 
 ### Validation
 
