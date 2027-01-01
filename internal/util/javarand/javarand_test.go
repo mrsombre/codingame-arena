@@ -47,6 +47,15 @@ func TestNextIntBoundedMatchesJava(t *testing.T) {
 	}
 }
 
+// With this bound Java rejects about half of the raw values.
+func TestNextIntRejectsLikeJava(t *testing.T) {
+	want := []int{509477450, 647624789, 543942795, 555943837, 348355565, 154440637, 574781585, 520972416}
+	r := New(123)
+	for i, value := range want {
+		assert.Equal(t, value, r.NextInt(1<<30+1), "value %d", i)
+	}
+}
+
 func TestNextDoubleMatchesJava(t *testing.T) {
 	r := New(123)
 	got := make([]float64, len(javaSeed123NextDouble))

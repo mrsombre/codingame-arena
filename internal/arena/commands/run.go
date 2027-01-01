@@ -85,6 +85,9 @@ func Run(args []string, stdout io.Writer, factory arena.GameFactory, fs *pflag.F
 	if err != nil {
 		return err
 	}
+	if opts.MaxTurns == 0 {
+		opts.MaxTurns = factory.MaxTurns()
+	}
 
 	startedAt := time.Now()
 	var debugSink *debugTraceCapture
