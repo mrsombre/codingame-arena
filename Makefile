@@ -37,25 +37,25 @@ build:
 	go build -ldflags="-w -s" -o $(BIN_DIR)/arena ./cmd/arena
 
 # match runner
-.PHONY: build-summer2026-agents match-summer2026
-SUMMER2026_AGENTS := games/summer2026/agents
-SUMMER2026_CPPBOT := $(BIN_DIR)/bot-summer2026-cpp
-SUMMER2026_PYBOT  := $(BIN_DIR)/bot-summer2026-py
+.PHONY: build-fall2026-agents match-fall2026
+FALL2026_AGENTS := games/fall2026/agents
+FALL2026_CPPBOT := $(BIN_DIR)/bot-fall2026-cpp
+FALL2026_PYBOT  := $(BIN_DIR)/bot-fall2026-py
 
-build-summer2026-agents:
+build-fall2026-agents:
 	rm -f $(BIN_DIR)/bot-*
-	g++ -std=c++17 -O2 -o $(SUMMER2026_CPPBOT) $(SUMMER2026_AGENTS)/bot.cpp
-	cp -f $(SUMMER2026_AGENTS)/bot.py $(SUMMER2026_PYBOT)
+	g++ -std=c++17 -O2 -o $(FALL2026_CPPBOT) $(FALL2026_AGENTS)/bot.cpp
+	cp -f $(FALL2026_AGENTS)/bot.py $(FALL2026_PYBOT)
 
-match-summer2026:
-	./$(BIN_DIR)/arena run summer2026 --blue=./$(SUMMER2026_CPPBOT) --red=./$(SUMMER2026_PYBOT) \
+match-fall2026:
+	./$(BIN_DIR)/arena run fall2026 --blue=./$(FALL2026_CPPBOT) --red=./$(FALL2026_PYBOT) \
 		--seed=468706172918629800 --simulations 50 --trace
 
 # analytics
 .PHONY: replay analyze
 
 replay:
-	./$(BIN_DIR)/arena replay summer2026 mrsombre
+	./$(BIN_DIR)/arena replay fall2026 mrsombre
 
 analyze:
-	./$(BIN_DIR)/arena analyze summer2026
+	./$(BIN_DIR)/arena analyze fall2026

@@ -83,7 +83,7 @@ type TurnModel interface {
 | -------------------- | ------------------------------------------------------------------------------------ | ------------ |
 | `FlatTurnModel`      | 1 engine iteration = 1 decision turn = 1 trace turn. No phase/post-end frames.       | winter2026   |
 | `PostEndTurnModel`   | Same as flat plus 1 post-end "gameOverFrame" trace turn after the last decision turn.| spring2020   |
-| `PhaseTurnModel`     | Each round: 1 GATHERING + N ACTIONS + 1 SUN_MOVE engine iterations / trace turns.    | spring2021   |
+| `PhaseTurnModel`     | Each round: 1 GATHERING + N ACTIONS + 1 SUN_MOVE engine iterations / trace turns.    | spring2021, fall2026 |
 
 Factories without `TurnModeler` fall back to `FlatTurnModel`.
 
@@ -132,16 +132,16 @@ Shared constants in `internal/arena/trace.go`:
 
 ## Per-game capability matrix
 
-| Capability                | winter2026 | spring2020 | spring2021 | summer2026 |
-| ------------------------- | :--------: | :--------: | :--------: | :--------: |
-| `LeagueResolver`          | ✅         | ✅         | ✅         | ✅         |
-| `TurnModeler`             | Flat       | PostEnd    | Phase      | Flat       |
-| `EndReasonProvider`       | ✅         | ✅         | ✅         | ✅         |
-| `RawScoresProvider`       | ✅         | ✅         | ✅         | ✅         |
-| `TurnTraceProvider`       | ✅         | ✅         | ✅         | ✅         |
-| `MetricsProvider`         | ✅         | ✅         | ❌         | ✅         |
-| `TraceMetricAnalyzer`     | ✅         | ✅         | ❌         | ✅         |
-| `GameOverFrameReporter`   | ❌         | ✅         | ❌         | ❌         |
+| Capability                | winter2026 | spring2020 | spring2021 | summer2026 | fall2026 |
+| ------------------------- | :--------: | :--------: | :--------: | :--------: | :------: |
+| `LeagueResolver`          | ✅         | ✅         | ✅         | ✅         | ✅       |
+| `TurnModeler`             | Flat       | PostEnd    | Phase      | Flat       | Phase    |
+| `EndReasonProvider`       | ✅         | ✅         | ✅         | ✅         | ✅       |
+| `RawScoresProvider`       | ✅         | ✅         | ✅         | ✅         | ✅       |
+| `TurnTraceProvider`       | ✅         | ✅         | ✅         | ✅         | ✅       |
+| `MetricsProvider`         | ✅         | ✅         | ❌         | ✅         | ✅       |
+| `TraceMetricAnalyzer`     | ✅         | ✅         | ❌         | ✅         | ✅       |
+| `GameOverFrameReporter`   | ❌         | ✅         | ❌         | ❌         | ❌       |
 
 ## Replay verification layers
 
