@@ -38,7 +38,8 @@ func (r *Random) NextInt(bound int) int {
 	for {
 		bits := int(r.next(31))
 		val := bits % bound
-		if bits-val+(bound-1) >= 0 {
+		// Java relies on the 32-bit overflow of this sum to reject a value.
+		if int32(bits-val+(bound-1)) >= 0 {
 			return val
 		}
 	}
